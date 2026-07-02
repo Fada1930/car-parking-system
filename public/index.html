@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ParkPro | Car Parking Record System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="theme-dark">
+    <div class="ambient ambient-1"></div>
+    <div class="ambient ambient-2"></div>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand-block">
+          <div class="brand-mark"><i class="fas fa-car-side"></i></div>
+          <div>
+            <h1>ParkPro</h1>
+            <p>Fleet Command</p>
+          </div>
+        </div>
+
+        <nav class="nav-links">
+          <a class="nav-item active" href="#" data-action="dashboard"><i class="fas fa-chart-pie"></i><span>Dashboard</span></a>
+          <a class="nav-item" href="#" data-action="vehicles"><i class="fas fa-car"></i><span>Vehicles</span></a>
+          <a class="nav-item" href="#" data-action="filters"><i class="fas fa-sliders"></i><span>Filters</span></a>
+          <a class="nav-item" href="#" data-action="settings"><i class="fas fa-gear"></i><span>Settings</span></a>
+        </nav>
+
+        <div class="sidebar-section">
+          <div class="section-title">
+            <span>Quick access</span>
+            <i class="fas fa-bolt"></i>
+          </div>
+          <div class="quick-links">
+            <button class="quick-link" data-action="new"><i class="fas fa-plus-circle"></i><span>New entry</span></button>
+            <button class="quick-link" data-action="filters"><i class="fas fa-filter"></i><span>Show filters</span></button>
+            <button class="quick-link" data-action="export"><i class="fas fa-file-export"></i><span>Export</span></button>
+          </div>
+        </div>
+
+        <div class="sidebar-card">
+          <p class="sidebar-label">System status</p>
+          <h3>Live</h3>
+          <p>MongoDB + Excel export ready for operations.</p>
+        </div>
+      </aside>
+
+      <main class="main-panel">
+        <header class="topbar">
+          <div>
+            <nav class="breadcrumb">Dashboard / Parking Records</nav>
+            <h2>Car Parking Control Center</h2>
+          </div>
+          <div class="topbar-actions">
+            <button id="menuToggle" class="icon-btn mobile-only" aria-label="Open menu"><i class="fas fa-bars"></i></button>
+            <button id="themeToggle" class="icon-btn" aria-label="Theme toggle"><i class="fas fa-moon"></i></button>
+            <div class="profile-pill desktop-only">
+              <div class="avatar">AD</div>
+              <div>
+                <strong>Admin</strong>
+                <span>Operations Lead</span>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <section class="hero-section">
+          <div class="hero-copy">
+            <p class="eyebrow"><i class="fas fa-shield-halved"></i> Enterprise Parking System</p>
+            <h3>Secure, intelligent vehicle records at a glance.</h3>
+            <p>Monitor every arrival with premium clarity, responsive filters, and fast record management.</p>
+            <div class="hero-actions">
+              <button id="addBtn" class="primary-btn"><i class="fas fa-plus-circle"></i> New Record</button>
+              <div class="export-dropdown">
+                <button id="exportBtn" class="secondary-btn"><i class="fas fa-file-arrow-down"></i> Export</button>
+                <div id="exportMenu" class="export-menu hidden">
+                  <button data-export="excel"><i class="fas fa-file-excel"></i> Excel</button>
+                  <button data-export="csv"><i class="fas fa-file-csv"></i> CSV</button>
+                  <button data-export="print"><i class="fas fa-print"></i> Print</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="hero-panel">
+            <div class="clock-card">
+              <span>Local time</span>
+              <strong id="liveClock">--:--:--</strong>
+            </div>
+            <div class="progress-card">
+              <p>Record coverage</p>
+              <div class="progress-track"><span id="formProgress"></span></div>
+              <small>Fill the record form to complete the entry.</small>
+            </div>
+          </div>
+        </section>
+
+        <section class="overview-strip">
+          <div class="overview-card">
+            <div class="overview-title"><i class="fas fa-sparkles"></i> Workspace snapshot</div>
+            <div class="overview-actions">
+              <button class="chip-btn" data-action="new">New record</button>
+              <button class="chip-btn toggle-filters-btn" data-action="filters">Filters</button>
+              <button class="chip-btn" data-action="search">Search</button>
+            </div>
+          </div>
+          <div class="overview-card subtle">
+            <div class="overview-title"><i class="fas fa-shield-halved"></i> Quick note</div>
+            <p class="friendly-note">Everything is organized for fast updates, simple record handling, and a smoother daily workflow.</p>
+          </div>
+        </section>
+
+        <section class="stats-grid">
+          <article class="stat-card accent-purple">
+            <div class="stat-icon"><i class="fas fa-car"></i></div>
+            <div class="stat-info">
+              <span class="stat-number" id="totalRecords">0</span>
+              <span class="stat-label">Total Vehicles</span>
+              <span class="stat-trend"><i class="fas fa-arrow-up"></i> 12% this month</span>
+            </div>
+          </article>
+          <article class="stat-card accent-blue">
+            <div class="stat-icon"><i class="fas fa-location-dot"></i></div>
+            <div class="stat-info">
+              <span class="stat-number" id="locationsCount">0</span>
+              <span class="stat-label">Locations</span>
+              <span class="stat-trend"><i class="fas fa-arrow-up"></i> 3 active hubs</span>
+            </div>
+          </article>
+          <article class="stat-card accent-green">
+            <div class="stat-icon"><i class="fas fa-tags"></i></div>
+            <div class="stat-info">
+              <span class="stat-number" id="brandsCount">0</span>
+              <span class="stat-label">Brands</span>
+              <span class="stat-trend"><i class="fas fa-arrow-up"></i> Monthly mix</span>
+            </div>
+          </article>
+          <article class="stat-card accent-gold">
+            <div class="stat-icon"><i class="fas fa-palette"></i></div>
+            <div class="stat-info">
+              <span class="stat-number" id="colorsCount">0</span>
+              <span class="stat-label">Colors</span>
+              <span class="stat-trend"><i class="fas fa-arrow-up"></i> Fresh profile</span>
+            </div>
+          </article>
+        </section>
+
+        <section class="dashboard-grid">
+          <div class="content-panel">
+            <div class="section-header">
+              <div>
+                <h3>Parking Records</h3>
+                <p>Real-time fleet visibility with premium controls.</p>
+              </div>
+              <div class="section-actions">
+                <button id="viewRecordsBtn" class="soft-btn"><i class="fas fa-list-ul"></i> Show all records</button>
+                <button id="toggleFiltersBtn" class="soft-btn toggle-filters-btn"><i class="fas fa-sliders"></i> Filters</button>
+              </div>
+            </div>
+
+            <div class="search-shell">
+              <i class="fas fa-magnifying-glass"></i>
+              <input id="searchInput" type="text" placeholder="Search registration, brand, location..." list="searchSuggestions" />
+              <datalist id="searchSuggestions"></datalist>
+            </div>
+
+            <div class="filter-actions">
+              <button id="viewRecordsBtnMobile" class="soft-btn"><i class="fas fa-list-ul"></i> Show all parking records</button>
+              <button class="soft-btn toggle-filters-btn"><i class="fas fa-sliders"></i> Advanced Filters</button>
+            </div>
+
+            <div id="filterPanel" class="filter-panel hidden">
+              <select id="locationFilter"><option value="">All Locations</option></select>
+              <select id="brandFilter"><option value="">All Brands</option></select>
+              <select id="colorFilter"><option value="">All Colors</option></select>
+              <button id="resetFiltersBtn" class="soft-btn"><i class="fas fa-rotate-left"></i> Clear</button>
+            </div>
+
+            <div id="recordsView" class="table-shell hidden">
+              <table>
+                <thead>
+                  <tr>
+                    <th><input type="checkbox" id="selectAll" /></th>
+                    <th>No.</th>
+                    <th>Location</th>
+                    <th>Time</th>
+                    <th>Brand</th>
+                    <th>Model</th>
+                    <th>Color</th>
+                    <th>Registration</th>
+                    <th>Date</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="carTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <aside class="activity-panel">
+            <div class="section-header compact">
+              <div>
+                <h3>Recently Added</h3>
+                <p>Fresh entries at a glance</p>
+              </div>
+            </div>
+            <div id="recentlyAddedList" class="recent-list"></div>
+
+            <div class="section-header compact panel-divider">
+              <div>
+                <h3>Recent Activity</h3>
+                <p>Latest updates</p>
+              </div>
+            </div>
+            <div id="activityList" class="activity-list"></div>
+          </aside>
+        </section>
+      </main>
+    </div>
+
+    <div id="modalBackdrop" class="modal-backdrop hidden">
+      <div class="modal-card">
+        <div class="modal-header">
+          <div>
+            <p class="eyebrow">Record manager</p>
+            <h3 id="modalTitle">Add Car Record</h3>
+          </div>
+          <button id="closeModalBtn" class="icon-btn"><i class="fas fa-xmark"></i></button>
+        </div>
+        <form id="carForm" class="form-grid">
+          <input type="hidden" id="carId" />
+          <label>
+            <span>Location</span>
+            <input id="location" required />
+          </label>
+          <label>
+            <span>Time</span>
+            <input id="time" required />
+          </label>
+          <label>
+            <span>Brand</span>
+            <input id="brand" required />
+          </label>
+          <label>
+            <span>Model</span>
+            <input id="model" placeholder="-" />
+          </label>
+          <label>
+            <span>Color</span>
+            <input id="color" required />
+          </label>
+          <label>
+            <span>Registration No.</span>
+            <input id="registration" required />
+          </label>
+          <label>
+            <span>Date</span>
+            <input id="date" required type="date" />
+          </label>
+          <div class="modal-actions">
+            <button type="button" id="cancelBtn" class="soft-btn">Cancel</button>
+            <button type="submit" class="primary-btn"><i class="fas fa-floppy-disk"></i> Save Record</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <footer class="app-footer">
+      <p>Version 2.0 • © <span id="copyrightYear"></span> ParkPro Systems</p>
+      <div class="footer-links">
+        <span><i class="fas fa-heart"></i> Made with care</span>
+      </div>
+    </footer>
+
+    <nav class="mobile-bottom-nav">
+      <button class="bottom-nav-item active"><i class="fas fa-house"></i><span>Home</span></button>
+      <button id="mobileAddBtn" class="bottom-nav-item"><i class="fas fa-plus-circle"></i><span>Add</span></button>
+      <button id="mobileSearchBtn" class="bottom-nav-item"><i class="fas fa-search"></i><span>Search</span></button>
+      <button class="bottom-nav-item"><i class="fas fa-user"></i><span>Profile</span></button>
+    </nav>
+
+    <div id="mobileDrawer" class="mobile-drawer hidden">
+      <div class="drawer-overlay"></div>
+      <div class="drawer-panel">
+        <div class="drawer-header">
+          <h3>Menu</h3>
+          <button id="closeDrawerBtn" class="icon-btn"><i class="fas fa-xmark"></i></button>
+        </div>
+        <ul>
+          <li><i class="fas fa-chart-pie"></i> Dashboard</li>
+          <li><i class="fas fa-car"></i> Records</li>
+          <li><i class="fas fa-plus-circle"></i> Add New</li>
+          <li><i class="fas fa-file-arrow-down"></i> Export</li>
+          <li><i class="fas fa-gear"></i> Settings</li>
+        </ul>
+      </div>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
